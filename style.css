@@ -1,0 +1,14 @@
+.feed-item {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.feed-item h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.feed-item p {
+    color: #666;
+    font-size: 0.9em;
+}
