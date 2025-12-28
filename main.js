@@ -31,3 +31,28 @@ function extractFeedItems(xmlDoc) {
 
     return feedItems;
 }
+
+
+function displayFeedItems(feedItems) {
+    const container = document.getElementById('feed-container');
+    container.innerHTML = feedItems
+        .map(
+            (item) => `
+                    <div class="feed-item">
+                        <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+                        <p>${item.description}</p>
+                        <p>${item.pubDate}</p>
+                    </div>
+                `
+        )
+        .join('');
+}
+
+
+const proxyUrl = 'https://api.allorigins.win/get?url='; // Public CORS proxy
+const rssUrl = 'https://itsfoss.com/rss/';
+fetchRSSWithProxy(proxyUrl, rssUrl).then((rssText) => {
+    const xmlDoc = parseRSS(rssText);
+    const feedItems = extractFeedItems(xmlDoc);
+    displayFeedItems(feedItems);
+});
